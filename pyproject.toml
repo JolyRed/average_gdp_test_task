@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "economic-reports"
+version = "0.1.0"
+description = "Tool to generate reports from country macroeconomic CSV data"
+authors = [{name = "Developer"}]
+requires-python = ">=3.9"
+dependencies = ["tabulate"]
+
+[project.optional-dependencies]
+dev = ["pytest", "flake8", "black", "pytest-cov"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+
+[tool.black]
+line-length = 88
+target-version = ["py39"]
+
+[tool.flake8]
+max-line-length = 88
+exclude = [".git", "__pycache__", ".venv"]
